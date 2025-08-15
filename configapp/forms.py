@@ -19,6 +19,19 @@ category =forms.ModelChoiceField(empty_label='Categories',
                                  label='Categories',queryset=Category.objects.all(),
                                  widget=forms.Select(attrs={"class":"form-control"}))
 
+# class SearchForm(forms.Form):
+#     title = forms.CharField(max_length=150, label='Search',
+#                             widget=forms.TextInput(attrs={"class": "form-control"}))
+# forms.py
+from django import forms
+
 class SearchForm(forms.Form):
-    title = forms.CharField(max_length=150, label='Search',
-                            widget=forms.TextInput(attrs={"class": "form-control"}))
+    title = forms.CharField(
+        max_length=150,
+        label='Search',
+        required=False,
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "placeholder": "Search by title..."
+        })
+    )

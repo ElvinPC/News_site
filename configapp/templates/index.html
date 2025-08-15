@@ -34,45 +34,69 @@
         </ul>
     </div>
 
-     <div class="col-9">
-    <form method="get" action="{% url 'home' %}" class="mb-3">
-        <div class="input-group">
-            <input type="text" name="q" value="{{ query|default:'' }}" class="form-control"
-                   placeholder="Search by title...">
-            <button class="btn btn-outline-primary" type="submit">Search</button>
-        </div>
+<!--     <div class="col-9">-->
+<!--    <form method="get" action="{% url 'home' %}" class="mb-3">-->
+<!--        <div class="input-group">-->
+<!--            <input type="text" name="q" value="{{ query|default:'' }}" class="form-control"-->
+<!--                   placeholder="Search by title...">-->
+<!--            <button class="btn btn-outline-primary" type="submit">Search</button>-->
+<!--        </div>-->
+<!--    </form>-->
+
+<!--        {% for item in news%}-->
+<!--        <div class="card mt-4 ">-->
+<!--            <div class="card-header ">-->
+<!--                {{item.category}}-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-6">-->
+<!--                        {% if item.photo %}-->
+<!--                        <img src="{{item.photo.url}}" alt="" width="350">-->
+<!--                        {% else %}-->
+<!--                        <img src="https://picsum.photos/200" alt="">-->
+<!--                        {% endif %}-->
+<!--                    </div>-->
+<!--                    <div class="col-6">-->
+<!--                        <h5 class="card-title">{{item.title}}</h5>-->
+<!--                        <p class="card-text">{{item.context |safe|linebreaks|truncatewords:50}}</p>-->
+
+<!--                    </div>-->
+<!--                </div>-->
+
+
+<!--&lt;!&ndash;                &ndash;&gt;-->
+<!--            </div>-->
+<!--            <div class="card-footer text-muted">-->
+<!--                {{item.created_ed }}-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        {% endfor%}-->
+<!--    </div>-->
+    <div class="col-9">
+    <form method="post" class="mb-3">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-outline-primary" type="submit">Search</button>
     </form>
 
-        {% for item in news%}
-        <div class="card mt-4 ">
-            <div class="card-header ">
-                {{item.category}}
+    {% if not news %}
+        <p>No news found for "{{ query }}".</p>
+    {% endif %}
+
+    {% for item in news %}
+        <div class="card mt-4">
+            <div class="card-header">
+                {{ item.category }}
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-6">
-                        {% if item.photo %}
-                        <img src="{{item.photo.url}}" alt="" width="350">
-                        {% else %}
-                        <img src="https://picsum.photos/200" alt="">
-                        {% endif %}
-                    </div>
-                    <div class="col-6">
-                        <h5 class="card-title">{{item.title}}</h5>
-                        <p class="card-text">{{item.context |safe|linebreaks|truncatewords:50}}</p>
-
-                    </div>
-                </div>
-
-
-<!--                -->
-            </div>
-            <div class="card-footer text-muted">
-                {{item.created_ed }}
+                <h5 class="card-title">{{ item.title }}</h5>
+                <p class="card-text">{{ item.context|truncatewords:50 }}</p>
             </div>
         </div>
-        {% endfor%}
-    </div>
+    {% endfor %}
+</div>
+
 </div>
 
 
